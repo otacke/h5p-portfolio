@@ -15,25 +15,35 @@ describe('URLTools', () => {
     describe('Handling valid URLs', () => {
       let testCases = [
         {
-          name: 'no hash, no search', hash: '', search: '',
+          name: 'no hash, no search',
+          hash: '',
+          search: '',
           result: {},
         },
         {
-          name: 'hash as #, search', hash: '#', search: '',
+          name: 'hash as #, search',
+          hash: '#',
+          search: '',
           result: {},
         },
         {
-          name: 'no hash, search as ?', hash: '', search: '?',
+          name: 'no hash, search as ?',
+          hash: '',
+          search: '?',
           result: {},
         },
         {
-          name: 'regularHash, search queries: 1', hash: '#someHash', search: '?foo=1',
+          name: 'regularHash, search queries: 1',
+          hash: '#someHash',
+          search: '?foo=1',
           result: {
             foo: '1',
           },
         },
         {
-          name: 'regularHash, search queries: 2', hash: '#someHash', search: '?foo=1&bar=2',
+          name: 'regularHash, search queries: 2',
+          hash: '#someHash',
+          search: '?foo=1&bar=2',
           result: {
             foo: '1',
             bar: '2',
@@ -55,13 +65,17 @@ describe('URLTools', () => {
     describe('Handling invalid URLs', () => {
       let testCases = [
         {
-          name: 'invalid hash (InteractiveBook format) values: 1', hash: '#foo=1', search: '',
+          name: 'invalid hash (InteractiveBook format) values: 1',
+          hash: '#foo=1',
+          search: '',
           result: {
             foo: '1',
           },
         },
         {
-          name: 'invalid hash (InteractiveBook format) values: 2', hash: '#foo=1&bar=2', search: '',
+          name: 'invalid hash (InteractiveBook format) values: 2',
+          hash: '#foo=1&bar=2',
+          search: '',
           result: {
             foo: '1',
             bar: '2',
@@ -69,7 +83,9 @@ describe('URLTools', () => {
         },
         {
           name:
-            'invalid hash (InteractiveBook format) values: 2, extra search', hash: '#foo=1&bar=2', search: '?batz=3',
+            'invalid hash (InteractiveBook format) values: 2, extra search',
+          hash: '#foo=1&bar=2',
+          search: '?batz=3',
           result: {
             foo: '1',
             bar: '2',
@@ -78,7 +94,9 @@ describe('URLTools', () => {
         },
         {
           name:
-            'invalid hash (InteractiveBook format) values: 2, duplicate search', hash: '#foo=1&bar=2', search: '?foo=3',
+            'invalid hash (InteractiveBook format) values: 2, duplicate search',
+          hash: '#foo=1&bar=2',
+          search: '?foo=3',
           result: {
             foo: '3',
             bar: '2',
