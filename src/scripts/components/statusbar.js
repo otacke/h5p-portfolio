@@ -166,12 +166,12 @@ export default class StatusBar {
 
     const divider = document.createElement('span');
     divider.classList.add('h5p-portfolio-status-progress-divider');
-    divider.innerHTML = ' / ';
+    divider.innerText = ' / ';
     divider.setAttribute('aria-hidden', 'true');
 
     const total = document.createElement('span');
     total.classList.add('h5p-portfolio-status-progress-number');
-    total.innerHTML = this.params.chapters.get().length;
+    total.innerText = this.params.chapters.get().length;
     total.setAttribute('aria-hidden', 'true');
 
     const hiddenButRead = document.createElement('p');
@@ -309,7 +309,7 @@ export default class StatusBar {
     this.chapterTitle.text.innerHTML = params.title;
     this.chapterTitle.text.setAttribute('title', params.title);
 
-    this.progressIndicator.current.innerHTML = params.chapterId;
+    this.progressIndicator.current.innerText = params.chapterId;
 
     // Enable/disable navigation buttons depending on chapter
     this.setButtonStatus(
@@ -336,7 +336,7 @@ export default class StatusBar {
       .replace('@total', this.params.chapters.get().length);
 
     this.progressBar.progress.title = title;
-    this.progressIndicator.hiddenButRead.innerHTML = title;
+    this.progressIndicator.hiddenButRead.innerText = title;
   }
 
   /**

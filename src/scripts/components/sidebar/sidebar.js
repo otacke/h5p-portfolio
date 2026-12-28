@@ -174,7 +174,7 @@ class SideBar extends H5P.EventDispatcher {
             linkInfo = Array.from(text.querySelectorAll('h2, h3'))
               .map((header, index) => {
                 return {
-                  title: header.textContent,
+                  title: Util.toPlainText(header.textContent),
                   chapter: chapter.getSubContentId(),
                   h5pPortfolioSection: currentSection.getSubContentId(),
                   h5pPortfolioContent: currentContent.getSubContentId(),

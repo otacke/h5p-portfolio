@@ -185,7 +185,7 @@ export default class Cover {
    */
   buildReadButton(buttonText) {
     const button = document.createElement('button');
-    button.innerHTML = buttonText;
+    button.innerText = buttonText;
     button.addEventListener('click', () => {
       this.remove();
     });
